@@ -105,7 +105,7 @@ void applyThresholdToPixel(unsigned char* pixel) {
 }
 
 void applyFilterToPixel(unsigned char* pixel, int isGrayscale) {
-  if (isGrayscale) {
+  if (isGrayscale == 1) {
     applyGrayscaleToPixel(pixel);
   }
   else {
@@ -137,7 +137,7 @@ void applyFilterToPixelArray(unsigned char* pixelArray, int width, int height, i
 }
 
 void parseHeaderAndApplyFilter(unsigned char* bmpFileAsBytes, int isGrayscale) {
-  int offsetFirstBytePixelArray = 14;
+  int offsetFirstBytePixelArray = *(int *)(bmpFileAsBytes + 10);
   int width = *(int *)(bmpFileAsBytes + 18);
   int height = *(int *)(bmpFileAsBytes + 22);
   unsigned char* pixelArray = bmpFileAsBytes + offsetFirstBytePixelArray;
