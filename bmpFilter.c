@@ -116,13 +116,13 @@ void applyFilterToPixel(unsigned char* pixel, int isGrayscale) {
 
 void applyFilterToRow(unsigned char* row, int width, int isGrayscale) {
   for (int i = 0; i < width; i++) {
-    applyFilterToPixel(row + i, isGrayscale);
+    applyFilterToPixel(row + (i * 3), isGrayscale);
   }
   //printf("TODO: void applyFilterToRow(unsigned char* row, int width, int isGrayscale)\n");
 }
 
 void applyFilterToPixelArray(unsigned char* pixelArray, int width, int height, int isGrayscale) {
-  int padding = width % 4;
+  int padding = (4 - ((width * 3) % 4)) % 4;
   //printf("TODO: compute the required amount of padding from the image width");
 
 #ifdef DEBUG
@@ -130,8 +130,8 @@ void applyFilterToPixelArray(unsigned char* pixelArray, int width, int height, i
 #endif  
   
   for (int i = 0; i < height; i++) {
-    applyFilterToRow(pixelArray + (i*width), width, isGrayscale);
-    pixelArray = pixelArray + padding;
+    unsigned char* rowStart = pixelArray + i * (((width * 3) + 3) / 4) * 4;
+    applyFilterToRow(rowStart, width, isGrayscale);
   }
   //printf("TODO: void applyFilterToPixelArray(unsigned char* pixelArray, int width, int height, int isGrayscale)\n");
 }
